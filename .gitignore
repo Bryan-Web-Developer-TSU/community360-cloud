@@ -1,0 +1,22 @@
+# Secretos y credenciales locales (nunca subir a GitHub)
+.env
+**/.env
+*.env
+!.env.example
+!mvp/.env.example
+*-firebase-adminsdk-*.json
+*service-account*.json
+credentials*.json
+
+# Bases locales autogeneradas y temporales
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+~$*
+_extract/
+*.log
+*.tmp

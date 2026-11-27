@@ -1,0 +1,27 @@
+COMMUNITY 360 · ETL
+ejecucion etl_20261120_01  2026-11-21T01:15:09Z  COMPLETADO
+
+[1] duplicados
+    usuarios 1068 recibidos, 0 duplicados, 1068 conservados
+    interacciones 1000 recibidas, 0 duplicadas
+[2] vacios a nulo  (latitud/longitud, texto de reacciones, etiquetas, ciudad de interacciones)
+[3] fechas a ISO, etiquetas separadas por |, idioma constante omitido: es
+[4] tipos validados antes de armar la carga (enteros, decimales, fechas, booleanos)
+[5] referencias
+    validas hacia SQL 207
+    cuarentena USER_NOT_FOUND 793
+    alertas timestamp < fecha_ingreso 4 (no se borran)
+[6] privacidad
+    anonimizados 171
+    sin consentimiento con geo todavia 0
+    ejemplo U000004 AshCh'a30: ciudad y zona eliminadas
+    outliers (mensajes>200 o reacciones>500): U000002, U000169, U000483
+    longitudes de texto corregidas 144
+[7] archivos
+    salida/usuarios_depurados.csv
+    salida/interacciones_validas.csv
+    salida/cuarentena_interacciones.jsonl
+    salida/resumen_etl.json
+[8] nube
+    Turso: {"estado": "CARGADA", "motor": "turso", "base": "miniproyecto-bryanbastarrachea", "region": "aws-ca-central-1", "tablas": ["admin_usuarios", "canales", "dispositivos", "etiquetas", "interaccion_etiqueta", "interacciones", "temas", "tipos_interaccion", "ubicaciones", "usuarios"], "usuarios": 1068, "interacciones": 207, "etiquetas_puente": 318, "ubicaciones": 21, "sin_consentimiento_con_geo": 0, "U000004": ["U000004", "AshCh'a30", "", "", ""]}
+    Firestore: {"estado": "OMITIDA", "motivo": "falta GOOGLE_APPLICATION_CREDENTIALS"}

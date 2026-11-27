@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "COMMUNITY 360 · Fase 4 API REST",
+    "description": "Colección Postman v2.1 para probar autenticación JWT, consultas históricas en Turso Cloud, privacidad de usuarios y administración CRUD de interacciones.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8765" },
+    { "key": "admin_email", "value": "admin@community360.local" },
+    { "key": "admin_password", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "created_interaction_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticación",
+      "item": [
+        {
+          "name": "Login Admin (Bearer Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login exitoso 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('Devuelve Bearer access_token', () => pm.expect(data.access_token).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', data.access_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Auth-Mode", "value": "bearer" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{admin_email}}\",\n  \"clave\": \"{{admin_password}}\",\n  \"incluir_token\": true\n}"
+            },
+            "url": "{{base_url}}/api/login"
+          }
+        },
+        {
+          "name": "Verificar Sesión Activa (GET /api/yo)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/yo"
+          }
+        },
+        {
+          "name": "Rechazo Sin Auth (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Bloquea sin token con 401', () => pm.response.to.have.status(401));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/interacciones"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Consultas Históricas y Catálogos",
+      "item": [
+        {
+          "name": "Catálogos de Turso (GET /api/catalogos)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/catalogos"
+          }
+        },
+        {
+          "name": "Resumen Analítico Tablero (GET /api/tablero)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/tablero"
+          }
+        },
+        {
+          "name": "Detalle Usuario Privado U000004 (GET /api/usuarios/U000004)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Usuario encontrado 200', () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json().usuario;",
+                  "pm.test('Privacidad aplicada sin geo', () => {",
+                  "  pm.expect(u.ubicacion_privada).to.eql(true);",
+                  "  pm.expect(u.ciudad).to.eql(null);",
+                  "  pm.expect(u.latitud).to.eql(null);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/usuarios/U000004"
+          }
+        },
+        {
+          "name": "Listar Interacciones Filtradas (GET /api/interacciones)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/interacciones?canal=Telegram&pagina=1&tamano=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Administración CRUD de Interacciones",
+      "item": [
+        {
+          "name": "Crear Interacción Válida (POST 201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Creada 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set('created_interaction_id', data.interaccion.id_interaccion);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_usuario\": \"U000002\",\n  \"canal\": \"Telegram\",\n  \"tipo\": \"comentario\",\n  \"tema\": \"arte_comisiones\",\n  \"dispositivo\": \"Web\",\n  \"texto\": \"Prueba REST Fase 4 desde Postman\",\n  \"sentimiento\": 0.85,\n  \"reacciones_recibidas\": 4,\n  \"etiquetas\": [\"arte\", \"evento\"]\n}"
+            },
+            "url": "{{base_url}}/api/interacciones"
+          }
+        },
+        {
+          "name": "Validar Usuario Inexistente (POST 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Rechaza usuario huérfano con 404', () => pm.response.to.have.status(404));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_usuario\": \"U999999\",\n  \"canal\": \"Telegram\",\n  \"tipo\": \"mensaje\",\n  \"tema\": \"musica\",\n  \"dispositivo\": \"Web\",\n  \"sentimiento\": 0.5,\n  \"reacciones_recibidas\": 1\n}"
+            },
+            "url": "{{base_url}}/api/interacciones"
+          }
+        },
+        {
+          "name": "Validar Sentimiento Fuera de Rango (POST 422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Rechaza rango inválido con 422', () => pm.response.to.have.status(422));"],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_usuario\": \"U000002\",\n  \"canal\": \"Telegram\",\n  \"tipo\": \"mensaje\",\n  \"tema\": \"musica\",\n  \"dispositivo\": \"Web\",\n  \"sentimiento\": 2.4,\n  \"reacciones_recibidas\": 1\n}"
+            },
+            "url": "{{base_url}}/api/interacciones"
+          }
+        },
+        {
+          "name": "Consultar Interacción Creada (GET 200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/interacciones/{{created_interaction_id}}"
+          }
+        },
+        {
+          "name": "Actualizar Parcialmente (PATCH 200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reacciones_recibidas\": 12,\n  \"sentimiento\": 0.92,\n  \"etiquetas\": [\"arte\", \"aviso\"]\n}"
+            },
+            "url": "{{base_url}}/api/interacciones/{{created_interaction_id}}"
+          }
+        },
+        {
+          "name": "Reemplazar Interacción (PUT 200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_usuario\": \"U000002\",\n  \"canal\": \"Discord\",\n  \"tipo\": \"respuesta_encuesta\",\n  \"tema\": \"eventos_convenciones\",\n  \"dispositivo\": \"Escritorio\",\n  \"texto\": \"Actualización completa PUT Fase 4\",\n  \"sentimiento\": 0.78,\n  \"reacciones_recibidas\": 15,\n  \"etiquetas\": [\"evento\"]\n}"
+            },
+            "url": "{{base_url}}/api/interacciones/{{created_interaction_id}}"
+          }
+        },
+        {
+          "name": "Eliminar Interacción (DELETE 200)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/interacciones/{{created_interaction_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Cierre de Sesión",
+      "item": [
+        {
+          "name": "Logout (POST /api/logout)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/logout"
+          }
+        }
+      ]
+    }
+  ]
+}

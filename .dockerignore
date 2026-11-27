@@ -1,0 +1,12 @@
+.env
+**/.env
+*.db
+*.sqlite*
+*-firebase-adminsdk-*.json
+__pycache__/
+_extract/
+*.docx
+*.pdf
+*.png
+*.csv
+~$*

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COMMUNITY 360 · Iniciar sesión</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a14 14 0 0 1 0 18M3 12h18'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-brand" aria-label="Seguridad y funciones del panel">
+      <div>
+        <div class="brand-pill">Acceso Privado</div>
+        <div class="brand-logo-row" style="margin-top:18px;">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a14 14 0 0 1 0 18M3 12h18"/>
+            </svg>
+          </div>
+          <span class="brand-name">COMMUNITY 360</span>
+        </div>
+        <h1>Panel Analítico de Comunidad</h1>
+        <p>
+          Consulta en tiempo real la participación de tu comunidad, los temas principales, la opinión
+          de los miembros y la protección de sus datos personales.
+        </p>
+      </div>
+
+      <div class="security-list">
+        <div class="security-item">
+          <span class="security-dot" aria-hidden="true"></span>
+          <div><strong>Acceso autorizado:</strong> cuentas verificadas directamente en la nube.</div>
+        </div>
+        <div class="security-item">
+          <span class="security-dot" aria-hidden="true"></span>
+          <div><strong>Claves protegidas:</strong> tu contraseña siempre viaja y se guarda cifrada.</div>
+        </div>
+        <div class="security-item">
+          <span class="security-dot" aria-hidden="true"></span>
+          <div><strong>Datos en vivo:</strong> las gráficas se actualizan al instante sin recargar la página.</div>
+        </div>
+        <div class="security-item">
+          <span class="security-dot" aria-hidden="true"></span>
+          <div><strong>Privacidad garantizada:</strong> ubicaciones ocultas para quienes no dieron permiso.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-form-panel">
+      <h2>Iniciar sesión</h2>
+      <p class="login-subtitle">
+        Ingresa tus credenciales autorizadas para consultar el tablero de comunidad y el estado de calidad de datos.
+      </p>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label for="correo">Correo electrónico</label>
+          <input
+            class="input-control"
+            id="correo"
+            name="correo"
+            type="email"
+            autocomplete="email"
+            placeholder="tu.correo@ejemplo.com"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="clave">Contraseña</label>
+          <div class="input-wrap">
+            <input
+              class="input-control has-toggle"
+              id="clave"
+              name="clave"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Ingresa tu contraseña"
+              required
+            >
+            <button type="button" class="toggle-pass-btn" id="togglePass" aria-label="Mostrar u ocultar contraseña">
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Entrar al panel</button>
+
+        <div id="loginAlert" class="alert-banner alert-error" role="alert" aria-live="polite"></div>
+      </form>
+
+      <div class="login-footer-note">
+        <span>Conexión segura y protegida</span>
+        <span>Solo personal autorizado</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const correoInput = document.getElementById('correo');
+    const claveInput = document.getElementById('clave');
+    const toggleBtn = document.getElementById('togglePass');
+    const submitBtn = document.getElementById('submitBtn');
+    const alertBox = document.getElementById('loginAlert');
+
+    toggleBtn.addEventListener('click', () => {
+      const visible = claveInput.type === 'text';
+      claveInput.type = visible ? 'password' : 'text';
+      toggleBtn.textContent = visible ? 'Mostrar' : 'Ocultar';
+    });
+
+    function mostrarError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.add('visible');
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      alertBox.classList.remove('visible');
+      const correo = correoInput.value.trim();
+      const clave = claveInput.value;
+      if (!correo || !clave) {
+        mostrarError('Completa tu correo y contraseña.');
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Validando acceso...';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ correo, clave }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          mostrarError(data.detail || 'No fue posible iniciar sesión.');
+          return;
+        }
+        window.location.replace(data.redirect || '/dashboard');
+      } catch (_err) {
+        mostrarError('Error de conexión con el servidor.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar al panel';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COMMUNITY 360 · Panel Analítico</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a14 14 0 0 1 0 18M3 12h18'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.14);display:grid;place-items:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a14 14 0 0 1 0 18M3 12h18"/>
+          </svg>
+        </div>
+        <div>
+          <span class="topbar-title">COMMUNITY 360</span>
+          <span class="topbar-sub">Monitoreo en Tiempo Real</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Vistas principales">
+        <button type="button" class="nav-tab" data-view="resumen" data-path="/dashboard">Resumen</button>
+        <button type="button" class="nav-tab" data-view="miembros" data-path="/dashboard/miembros">Miembros</button>
+        <button type="button" class="nav-tab" data-view="cuarentena" data-path="/dashboard/cuarentena">Cuarentena y Privacidad</button>
+        <button type="button" class="nav-tab" id="tabAdmin" data-view="admin" data-path="/dashboard/admin" style="display:none;">Accesos</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="cloud-pill" id="badgeWs" title="Actualizaciones automáticas en tiempo real"><span class="dot-warn"></span>Conectando...</span>
+        <div class="user-pill">
+          <span id="userName">Operador</span>
+          <span class="role-chip" id="userRole">Consulta</span>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- VISTA 1: RESUMEN GENERAL -->
+    <section id="view-resumen" class="view-section">
+      <div class="section-header">
+        <div>
+          <h1>Resumen de la Comunidad</h1>
+          <p>Indicadores principales actualizados automáticamente cuando ocurre un cambio.</p>
+        </div>
+        <span class="tag-badge ok" id="badgeActualizacion">En tiempo real</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label class="filter-label" for="filtroCanal">Red social</label>
+          <select class="select-ctrl" id="filtroCanal">
+            <option value="">Todas las redes</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="filtroTema">Tema</label>
+          <select class="select-ctrl" id="filtroTema">
+            <option value="">Todos los temas</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <span class="filter-label">Registros a mostrar</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-outline" id="modoValido" data-modo="valido">Válido</button>
+            <button type="button" class="btn-outline" id="modoCuarentena" data-modo="cuarentena">Cuarentena</button>
+            <button type="button" class="btn-outline active" id="modoAmbos" data-modo="ambos">Ambos</button>
+          </div>
+        </div>
+        <div style="margin-left:auto;align-self:flex-end;">
+          <button type="button" class="btn-outline" id="btnLimpiarResumen">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-4" id="kpisResumen"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Participación por Red Social</h2>
+              <p class="card-sub">Clic en una red para filtrar todo el tablero</p>
+            </div>
+            <span class="tag-badge" id="badgeTotalCanales">1,000 registros</span>
+          </div>
+          <div class="bar-list" id="chartCanales"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--sky-600);"></span>Válido</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--warn-bar);"></span>Cuarentena</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Tipos de Participación</h2>
+              <p class="card-sub" id="subTipos">Proporción por formato</p>
+            </div>
+            <span class="tag-badge teal">5 formatos</span>
+          </div>
+          <div class="donut-wrap" id="chartTipos"></div>
+        </article>
+      </div>
+
+      <div class="grid-even-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Horarios de Mayor Actividad</h2>
+              <p class="card-sub">Días y momentos con mayor movimiento de la comunidad</p>
+            </div>
+            <span class="tag-badge">Por día y horario</span>
+          </div>
+          <div class="heatmap-grid" id="chartHeatmap"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Temas de Mayor Interés</h2>
+              <p class="card-sub">Clic en un tema para filtrar el resumen</p>
+            </div>
+            <span class="tag-badge">8 temas</span>
+          </div>
+          <div class="bar-list" id="chartTemas"></div>
+        </article>
+      </div>
+
+      <div class="grid-even-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Ciudades Principales</h2>
+              <p class="card-sub">Solo miembros que autorizaron compartir su ubicación</p>
+            </div>
+            <span class="tag-badge ok">Con permiso</span>
+          </div>
+          <div class="bar-list" id="chartCiudades"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Opinión de la Comunidad</h2>
+              <p class="card-sub">Balance entre comentarios positivos, neutrales y negativos</p>
+            </div>
+            <span class="tag-badge teal">Escala de -1 a +1</span>
+          </div>
+          <div class="bar-list" id="chartSentimiento"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--sky-600);"></span>Válido</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--warn-bar);"></span>Cuarentena</span>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Actividad Reciente Verificada</h2>
+            <p class="card-sub">Se actualiza en vivo cuando entra, cambia o se elimina una participación</p>
+          </div>
+          <span class="tag-badge muted">Solo lectura</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Miembro</th>
+                <th>Red social</th>
+                <th>Tipo</th>
+                <th>Tema</th>
+                <th>Dispositivo</th>
+                <th>Opinión</th>
+                <th>Reacciones</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRecientes"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <details class="formula-box">
+        <summary>
+          <span>Definición matemática de los indicadores</span>
+          <span class="tag-badge muted">Ver fórmulas</span>
+        </summary>
+        <div class="formula-grid">
+          <div class="formula-item">
+            <strong>Opinión promedio</strong>
+            Suma de calificaciones individuales dividida entre el total de interacciones analizadas (rango de -1.00 a +1.00).
+          </div>
+          <div class="formula-item">
+            <strong>Porcentaje por categoría o tipo</strong>
+            Cantidad del grupo dividida entre el total de interacciones mostradas y multiplicada por 100.
+          </div>
+          <div class="formula-item">
+            <strong>Tasa en cuarentena</strong>
+            Participaciones sin miembro identificado divididas entre el total recibido por el sistema, por 100.
+          </div>
+          <div class="formula-item">
+            <strong>Regla de privacidad</strong>
+            Cuando un miembro no autoriza compartir ubicación, el 100% de sus datos geográficos queda excluido y marcado como N/A.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- VISTA 2: MIEMBROS -->
+    <section id="view-miembros" class="view-section" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1>Directorio de Miembros y Riesgo</h1>
+          <p>Seguimiento de participación y respeto automático a la privacidad de ubicación.</p>
+        </div>
+        <span class="tag-badge ok">Privacidad protegida al 100%</span>
+      </div>
+
+      <div class="kpi-grid kpi-grid-4" id="kpisMiembros"></div>
+
+      <div class="filter-bar">
+        <div class="filter-item grow">
+          <label class="filter-label" for="mBuscar">Buscar miembro</label>
+          <input class="text-ctrl" id="mBuscar" type="search" placeholder="Nombre, código, perfil o interés...">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="mEstatus">Estado</label>
+          <select class="select-ctrl" id="mEstatus">
+            <option value="">Todos</option>
+            <option value="activo">Activo</option>
+            <option value="en_riesgo">En riesgo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="mPlataforma">Red social</label>
+          <select class="select-ctrl" id="mPlataforma">
+            <option value="">Todas</option>
+            <option value="Telegram">Telegram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Twitter/X">Twitter/X</option>
+            <option value="Discord">Discord</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="mConsent">Permiso de ubicación</label>
+          <select class="select-ctrl" id="mConsent">
+            <option value="">Todos</option>
+            <option value="1">Con permiso</option>
+            <option value="0">Sin permiso</option>
+          </select>
+        </div>
+        <div class="filter-item" style="min-width:auto;padding-top:16px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="mOutlier"> Solo actividad inusual
+          </label>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Miembro</th>
+                <th>Perfil y edad</th>
+                <th>Interés principal</th>
+                <th>Red principal</th>
+                <th>Ubicación</th>
+                <th>Actividad (30 días)</th>
+                <th>Opinión</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMiembros"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="pagMiembrosInfo">Mostrando 0 resultados</span>
+          <div class="pag-btns">
+            <button type="button" class="btn-outline" id="mPrev">Anterior</button>
+            <button type="button" class="btn-outline" id="mNext">Siguiente</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISTA 3: CUARENTENA Y PRIVACIDAD -->
+    <section id="view-cuarentena" class="view-section" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1>Cuarentena y Cuidado de Privacidad</h1>
+          <p>Registros apartados por falta de usuario verificado y prueba real de ocultamiento de ubicación.</p>
+        </div>
+        <span class="tag-badge warn" id="badgeModoCuarentena">793 registros en revisión</span>
+      </div>
+
+      <div class="kpi-grid kpi-grid-4" id="kpisCuarentena"></div>
+
+      <article class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Ejemplo Real de Privacidad · <span id="evAlias">AshCh'a30</span> (<span class="mono" id="evId">U000004</span>)</h2>
+            <p class="card-sub">Cuando un miembro no da permiso, su ciudad y coordenadas nunca se guardan</p>
+          </div>
+          <span class="tag-badge ok">Comprobado en el sistema</span>
+        </div>
+        <div class="diff-grid" id="evidenciaU000004"></div>
+      </article>
+
+      <div class="filter-bar">
+        <div class="filter-item grow">
+          <label class="filter-label" for="qBuscar">Buscar registro apartado</label>
+          <input class="text-ctrl" id="qBuscar" type="search" placeholder="Código de registro, cuenta reportada o tema...">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="qCanal">Red social</label>
+          <select class="select-ctrl" id="qCanal">
+            <option value="">Todas</option>
+            <option value="Telegram">Telegram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Twitter/X">Twitter/X</option>
+            <option value="Discord">Discord</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="filter-label" for="qEstado">Estado de revisión</label>
+          <select class="select-ctrl" id="qEstado">
+            <option value="">Todos</option>
+            <option value="en_cuarentena">En cuarentena</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="revisado">Revisado</option>
+            <option value="descartado">Descartado</option>
+          </select>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Cuenta reportada</th>
+                <th>Motivo</th>
+                <th>Red social</th>
+                <th>Tipo y tema</th>
+                <th>Opinión</th>
+                <th>Estado de revisión</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCuarentena"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="pagCuarentenaInfo">Mostrando 0 resultados</span>
+          <div class="pag-btns">
+            <button type="button" class="btn-outline" id="qPrev">Anterior</button>
+            <button type="button" class="btn-outline" id="qNext">Siguiente</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VISTA 4: USUARIOS Y ACCESOS (Solo Administrador) -->
+    <section id="view-admin" class="view-section" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1>Cuentas Autorizadas y Seguridad</h1>
+          <p>Administra quién puede ingresar al panel y con qué nivel de permiso.</p>
+        </div>
+        <span class="tag-badge">Solo Administrador</span>
+      </div>
+
+      <div class="grid-even-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Protección del Sistema</h2>
+              <p class="card-sub">Medidas de seguridad activas para proteger tu información</p>
+            </div>
+            <span class="tag-badge ok">Todo activo</span>
+          </div>
+          <div class="mini-list" id="adminChecklist"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Agregar Nueva Cuenta</h2>
+              <p class="card-sub">La contraseña se guarda cifrada de forma irreversible</p>
+            </div>
+          </div>
+          <form id="nuevoAdminForm" style="display:grid;gap:11px;">
+            <div class="grid-even-2" style="margin-bottom:0;gap:10px;">
+              <div>
+                <label class="filter-label" for="newNombre">Nombre completo</label>
+                <input class="text-ctrl" id="newNombre" style="width:100%;" required minlength="2" placeholder="Analista de comunidad">
+              </div>
+              <div>
+                <label class="filter-label" for="newRol">Nivel de permiso</label>
+                <select class="select-ctrl" id="newRol" style="width:100%;">
+                  <option value="consulta">Consulta (solo ver)</option>
+                  <option value="admin">Administrador (control total)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="filter-label" for="newCorreo">Correo electrónico</label>
+              <input class="text-ctrl" id="newCorreo" type="email" style="width:100%;" required placeholder="persona@correo.com">
+            </div>
+            <div>
+              <label class="filter-label" for="newClave">Contraseña temporal (mínimo 8 caracteres)</label>
+              <input class="text-ctrl" id="newClave" type="password" style="width:100%;" required minlength="8" placeholder="Mínimo 8 caracteres">
+            </div>
+            <button type="submit" class="btn-primary" id="btnCrearAdmin">Crear cuenta</button>
+            <div id="adminFormAlert" class="alert-banner"></div>
+          </form>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Cuentas Registradas</h2>
+            <p class="card-sub">Las contraseñas cifradas nunca se muestran</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Núm.</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Permiso</th>
+                <th>Estado</th>
+                <th>Fecha de alta</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmin"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="wsToast" class="ws-toast" role="status" aria-live="polite">
+    <span class="dot-live dot-pulse" style="margin-top:5px;flex-shrink:0;"></span>
+    <div id="wsToastMsg">Panel sincronizado en tiempo real</div>
+  </div>
+
+  <script>
+    const state = {
+      usuario: null,
+      view: 'resumen',
+      modo: 'ambos',
+      filtroCanal: '',
+      filtroTema: '',
+      tablero: null,
+      mPagina: 1,
+      qPagina: 1,
+      ws: null,
+      toastTimer: null,
+    };
+
+    const PATH_TO_VIEW = {
+      '/dashboard': 'resumen',
+      '/dashboard/': 'resumen',
+      '/dashboard/miembros': 'miembros',
+      '/dashboard/cuarentena': 'cuarentena',
+      '/dashboard/admin': 'admin',
+    };
+
+    const VIEW_TO_PATH = {
+      resumen: '/dashboard',
+      miembros: '/dashboard/miembros',
+      cuarentena: '/dashboard/cuarentena',
+      admin: '/dashboard/admin',
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (ch) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('es-MX');
+    }
+
+    function limpiarTexto(v, respaldo = 'N/A') {
+      if (v === null || v === undefined || String(v).trim() === '') return respaldo;
+      return String(v).replace(/_/g, ' ').replace(/;/g, ' · ');
+    }
+
+    const LABELS_TEMA = {
+      arte_comisiones: 'Arte y comisiones',
+      reglas_moderacion: 'Reglas y moderación',
+      eventos_convenciones: 'Eventos y convenciones',
+      videojuegos: 'Videojuegos',
+      memes_humor: 'Memes y humor',
+      fursuits: 'Fursuits',
+      seguridad_privacidad: 'Seguridad y privacidad',
+      musica: 'Música',
+    };
+    const LABELS_TIPO = {
+      mensaje: 'Mensaje',
+      comentario: 'Comentario',
+      reaccion: 'Reacción',
+      respuesta_encuesta: 'Encuesta',
+      rsvp_evento: 'Registro a evento',
+    };
+    const LABELS_ESTATUS = {
+      activo: 'Activo',
+      en_riesgo: 'En riesgo',
+      inactivo: 'Inactivo',
+    };
+    const LABELS_ESTADO_REV = {
+      en_cuarentena: 'En cuarentena',
+      pendiente: 'Pendiente',
+      revisado: 'Revisado',
+      descartado: 'Descartado',
+    };
+    const LABELS_MOTIVO = {
+      USER_NOT_FOUND: 'Usuario no encontrado',
+      usuario_inexistente: 'Usuario no encontrado',
+    };
+    const LABELS_ROL = {
+      admin: 'Administrador',
+      consulta: 'Consulta',
+    };
+
+    function fmtTema(v) { return LABELS_TEMA[v] || limpiarTexto(v); }
+    function fmtTipo(v) { return LABELS_TIPO[v] || limpiarTexto(v); }
+    function fmtEstatus(v) { return LABELS_ESTATUS[v] || limpiarTexto(v); }
+    function fmtEstadoRev(v) { return LABELS_ESTADO_REV[v] || limpiarTexto(v); }
+    function fmtMotivo(v) { return LABELS_MOTIVO[v] || limpiarTexto(v, 'Sin motivo'); }
+    function fmtRol(v) { return LABELS_ROL[String(v || '').toLowerCase()] || limpiarTexto(v); }
+
+    function fmtFecha(txt) {
+      if (!txt) return 'N/A';
+      const iso = String(txt).trim().replace(' ', 'T') + (String(txt).includes('Z') ? '' : 'Z');
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return limpiarTexto(txt);
+      return d.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function fmtOpinionBadge(val) {
+      const n = Number(val || 0);
+      const cls = n > 0.2 ? 'ok' : (n < -0.2 ? 'danger' : 'muted');
+      const signo = n >= 0 ? '+' : '';
+      return `<span class="tag-badge ${cls}">${signo}${n.toFixed(2)}</span>`;
+    }
+
+    async function apiFetch(url, opts = {}) {
+      const res = await fetch(url, { credentials: 'same-origin', ...opts });
+      if (res.status === 401) {
+        window.location.replace('/login');
+        throw new Error('Sesión cerrada');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || `Error HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function mostrarToast(texto) {
+      const box = document.getElementById('wsToast');
+      document.getElementById('wsToastMsg').textContent = texto;
+      box.classList.add('visible');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => box.classList.remove('visible'), 4200);
+    }
+
+    function conectarWebSocket() {
+      if (state.ws && (state.ws.readyState === WebSocket.OPEN || state.ws.readyState === WebSocket.CONNECTING)) {
+        return;
+      }
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${proto}//${window.location.host}/ws/tablero`);
+      state.ws = ws;
+      const badge = document.getElementById('badgeWs');
+
+      ws.addEventListener('open', () => {
+        badge.innerHTML = '<span class="dot-live dot-pulse"></span>En vivo';
+      });
+
+      ws.addEventListener('message', (ev) => {
+        let data = {};
+        try { data = JSON.parse(ev.data); } catch (_e) { return; }
+        if (data.tipo === 'conectado' || data.tipo === 'pong') return;
+
+        const detalle = [
+          data.accion || 'Cambio detectado',
+          data.canal ? `en ${data.canal}` : '',
+          data.tema ? `(${fmtTema(data.tema)})` : '',
+        ].filter(Boolean).join(' ');
+        mostrarToast(detalle);
+
+        document.getElementById('badgeActualizacion').textContent = `Actualizado ${new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+        if (state.view === 'resumen') cargarTablero();
+        if (state.view === 'miembros') cargarMiembros();
+        if (state.view === 'cuarentena') cargarCuarentena();
+      });
+
+      ws.addEventListener('close', (ev) => {
+        if (ev.code === 1008) return;
+        badge.innerHTML = '<span class="dot-warn"></span>Reconectando';
+        setTimeout(conectarWebSocket, 3000);
+      });
+
+      setInterval(() => {
+        if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+          state.ws.send('ping');
+        }
+      }, 25000);
+    }
+
+    function cambiarVista(vista, push = true) {
+      if (vista === 'admin' && state.usuario?.rol !== 'admin') {
+        vista = 'resumen';
+      }
+      state.view = vista;
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.style.display = sec.id === `view-${vista}` ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === vista);
+      });
+      if (push && VIEW_TO_PATH[vista] && window.location.pathname !== VIEW_TO_PATH[vista]) {
+        history.pushState({ view: vista }, '', VIEW_TO_PATH[vista]);
+      }
+      if (vista === 'resumen') cargarTablero();
+      if (vista === 'miembros') cargarMiembros();
+      if (vista === 'cuarentena') cargarCuarentena();
+      if (vista === 'admin') cargarAdmin();
+    }
+
+    async function cargarTablero() {
+      const qs = new URLSearchParams();
+      if (state.filtroCanal) qs.set('canal', state.filtroCanal);
+      if (state.filtroTema) qs.set('tema', state.filtroTema);
+      const data = await apiFetch(`/api/tablero?${qs.toString()}`);
+      state.tablero = data;
+      renderResumen(data);
+    }
+
+    function poblarSelectoresResumen(data) {
+      const selCanal = document.getElementById('filtroCanal');
+      const selTema = document.getElementById('filtroTema');
+      if (selCanal.options.length <= 1) {
+        data.canales.forEach((c) => selCanal.add(new Option(c.nombre, c.nombre)));
+      }
+      if (selTema.options.length <= 1) {
+        data.temas.forEach((t) => selTema.add(new Option(fmtTema(t.nombre), t.nombre)));
+      }
+      selCanal.value = state.filtroCanal;
+      selTema.value = state.filtroTema;
+    }
+
+    function valorSegunModo(vVal, vCuar) {
+      if (state.modo === 'valido') return Number(vVal || 0);
+      if (state.modo === 'cuarentena') return Number(vCuar || 0);
+      return Number(vVal || 0) + Number(vCuar || 0);
+    }
+
+    function renderResumen(d) {
+      poblarSelectoresResumen(d);
+      const k = d.kpis;
+      const usarV = state.modo !== 'cuarentena';
+      const usarQ = state.modo !== 'valido';
+      const activos = (d.estatus.find((e) => e.nombre === 'activo') || {}).total || 0;
+      const riesgo = (d.estatus.find((e) => e.nombre === 'en_riesgo') || {}).total || 0;
+      const inact = (d.estatus.find((e) => e.nombre === 'inactivo') || {}).total || 0;
+
+      const totalMostrado = valorSegunModo(k.interacciones, k.cuarentena);
+      const sentMostrado = state.modo === 'valido'
+        ? k.sentimiento_sql
+        : (state.modo === 'cuarentena' ? (k.sentimiento_cuarentena ?? 0) : k.sentimiento_hibrido);
+      const posMostrado = state.modo === 'valido'
+        ? k.positivas_sql
+        : (state.modo === 'cuarentena' ? (k.positivas_cuarentena ?? 0) : (k.positivas_sql + (k.positivas_cuarentena ?? 0)));
+      const reacMostrado = state.modo === 'valido'
+        ? k.reacciones_sql
+        : (state.modo === 'cuarentena' ? k.reacciones_cuarentena : (k.reacciones_sql + k.reacciones_cuarentena));
+      const tasaCuar = k.recibidas_total ? ((k.cuarentena_global / k.recibidas_total) * 100).toFixed(1) : '0.0';
+      const etiquetaModo = state.modo === 'valido' ? 'Válido' : (state.modo === 'cuarentena' ? 'Cuarentena' : 'Ambos');
+
+      document.getElementById('kpisResumen').innerHTML = `
+        <div class="kpi-card navy">
+          <div class="kpi-title">Miembros Registrados</div>
+          <div class="kpi-val">${fmtNum(k.usuarios)}</div>
+          <div class="kpi-sub">${fmtNum(activos)} activos · ${fmtNum(riesgo)} en riesgo · ${fmtNum(inact)} inactivos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Interacciones (${etiquetaModo})</div>
+          <div class="kpi-val">${fmtNum(totalMostrado)}</div>
+          <div class="kpi-sub">${fmtNum(k.interacciones)} válidas · ${fmtNum(k.cuarentena)} en cuarentena</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-title">Opinión Promedio</div>
+          <div class="kpi-val">${sentMostrado >= 0 ? '+' : ''}${Number(sentMostrado).toFixed(2)}</div>
+          <div class="kpi-sub">${fmtNum(posMostrado)} positivas · ${fmtNum(reacMostrado)} reacciones</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-title">Privacidad y Cuarentena</div>
+          <div class="kpi-val">${tasaCuar}%</div>
+          <div class="kpi-sub">${fmtNum(k.cuarentena_global)} apartadas · ${fmtNum(k.anonimizados)} protegidos</div>
+        </div>
+      `;
+
+      // Participacion por red social
+      const maxCanal = Math.max(1, ...d.canales.map((c) => valorSegunModo(c.sql, c.cuarentena)));
+      document.getElementById('badgeTotalCanales').textContent = `${fmtNum(d.canales.reduce((a, c) => a + valorSegunModo(c.sql, c.cuarentena), 0))} registros`;
+      document.getElementById('chartCanales').innerHTML = d.canales.map((c) => {
+        const vVal = usarV ? c.sql : 0;
+        const qVal = usarQ ? c.cuarentena : 0;
+        const tot = vVal + qVal;
+        const wV = (vVal / maxCanal) * 100;
+        const wQ = (qVal / maxCanal) * 100;
+        return `
+          <div class="bar-row clickable" data-canal="${esc(c.nombre)}" title="${esc(c.nombre)}: ${vVal} válidas y ${qVal} en cuarentena">
+            <span class="bar-label">${esc(c.nombre)}</span>
+            <div class="bar-track">
+              ${vVal ? `<div class="bar-seg-sql" style="width:${wV.toFixed(1)}%"></div>` : ''}
+              ${qVal ? `<div class="bar-seg-q" style="width:${wQ.toFixed(1)}%"></div>` : ''}
+            </div>
+            <span class="bar-num">${fmtNum(tot)}</span>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('#chartCanales .bar-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.filtroCanal = state.filtroCanal === row.dataset.canal ? '' : row.dataset.canal;
+          cargarTablero();
+        });
+      });
+
+      // Grafica de dona SVG
+      const colores = ['#0284c7', '#0d9488', '#0f2942', '#f59e0b', '#6366f1'];
+      const itemsTipos = d.tipos.map((t, idx) => ({
+        nombre: t.nombre,
+        valor: valorSegunModo(t.sql, t.cuarentena),
+        color: colores[idx % colores.length],
+      }));
+      const sumTipos = Math.max(1, itemsTipos.reduce((a, b) => a + b.valor, 0));
+      const r = 60;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = itemsTipos.map((it) => {
+        const dash = (it.valor / sumTipos) * circ;
+        const svgArc = `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${it.color}" stroke-width="22" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="-${offset.toFixed(2)}" transform="rotate(-90 85 85)"/>`;
+        offset += dash;
+        return svgArc;
+      }).join('');
+
+      document.getElementById('subTipos').textContent = state.modo === 'valido'
+        ? 'Solo participaciones válidas'
+        : (state.modo === 'cuarentena' ? 'Solo participaciones en cuarentena' : 'Distribución combinada de todos los registros');
+      document.getElementById('chartTipos').innerHTML = `
+        <div class="donut-svg-box">
+          <svg viewBox="0 0 170 170" width="170" height="170">${arcs}</svg>
+          <div class="donut-center">
+            <strong>${fmtNum(sumTipos)}</strong>
+            <span>${etiquetaModo}</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          ${itemsTipos.map((it) => {
+            const pct = ((it.valor / sumTipos) * 100).toFixed(1);
+            return `
+              <div class="donut-leg-row">
+                <span class="legend-item"><span class="swatch" style="background:${it.color};"></span>${esc(fmtTipo(it.nombre))}</span>
+                <strong>${fmtNum(it.valor)} <span style="color:var(--text-muted);font-weight:500;">(${pct}%)</span></strong>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Mapa de calor por dia y bloque horario
+      const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const mapHm = new Map();
+      let maxHm = 1;
+      d.heatmap.forEach((cell) => {
+        const key = `${cell.dow}-${cell.slot}`;
+        mapHm.set(key, Number(cell.total));
+        if (Number(cell.total) > maxHm) maxHm = Number(cell.total);
+      });
+      let hmHtml = '<div></div><div class="hm-head">Madrugada</div><div class="hm-head">Día</div><div class="hm-head">Noche</div>';
+      dias.forEach((dia, dow) => {
+        hmHtml += `<div class="hm-day">${dia}</div>`;
+        [0, 1, 2].forEach((slot) => {
+          const val = mapHm.get(`${dow}-${slot}`) || 0;
+          const ratio = val / maxHm;
+          const alpha = 0.08 + ratio * 0.82;
+          const txtColor = ratio > 0.55 ? '#ffffff' : '#0f2942';
+          hmHtml += `<div class="hm-cell" style="background:rgba(2, 132, 199, ${alpha.toFixed(2)});color:${txtColor};" title="${dia}: ${val} participaciones">${val}</div>`;
+        });
+      });
+      document.getElementById('chartHeatmap').innerHTML = hmHtml;
+
+      // Temas
+      const maxTema = Math.max(1, ...d.temas.map((t) => valorSegunModo(t.sql, t.cuarentena)));
+      document.getElementById('chartTemas').innerHTML = d.temas.map((t) => {
+        const tot = valorSegunModo(t.sql, t.cuarentena);
+        const w = (tot / maxTema) * 100;
+        return `
+          <div class="bar-row clickable" data-tema="${esc(t.nombre)}">
+            <span class="bar-label">${esc(fmtTema(t.nombre))}</span>
+            <div class="bar-track"><div class="bar-seg-teal" style="width:${w.toFixed(1)}%"></div></div>
+            <span class="bar-num">${fmtNum(tot)}</span>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('#chartTemas .bar-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.filtroTema = state.filtroTema === row.dataset.tema ? '' : row.dataset.tema;
+          cargarTablero();
+        });
+      });
+
+      // Top Ciudades autorizadas
+      const maxCiudad = Math.max(1, ...d.ciudades.map((c) => Number(c.total)));
+      document.getElementById('chartCiudades').innerHTML = d.ciudades.map((c) => `
+        <div class="bar-row">
+          <span class="bar-label" title="${esc(c.nombre)}">${esc(c.nombre)}</span>
+          <div class="bar-track"><div class="bar-seg-sql" style="width:${((c.total / maxCiudad) * 100).toFixed(1)}%"></div></div>
+          <span class="bar-num">${fmtNum(c.total)}</span>
+        </div>
+      `).join('');
+
+      // Opinion / Sentimiento
+      const s = d.sentimiento;
+      const filasSent = [
+        { k: 'Positiva', v: s.positivo },
+        { k: 'Neutral', v: s.neutro },
+        { k: 'Negativa', v: s.negativo },
+      ];
+      const maxS = Math.max(1, ...filasSent.map((f) => valorSegunModo(f.v.sql, f.v.cuarentena)));
+      document.getElementById('chartSentimiento').innerHTML = filasSent.map((f) => {
+        const vv = usarV ? f.v.sql : 0;
+        const qv = usarQ ? f.v.cuarentena : 0;
+        const tot = vv + qv;
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${f.k}</span>
+            <div class="bar-track">
+              ${vv ? `<div class="bar-seg-sql" style="width:${((vv / maxS) * 100).toFixed(1)}%"></div>` : ''}
+              ${qv ? `<div class="bar-seg-q" style="width:${((qv / maxS) * 100).toFixed(1)}%"></div>` : ''}
+            </div>
+            <span class="bar-num">${fmtNum(tot)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Actividad reciente verificada
+      document.getElementById('tbodyRecientes').innerHTML = d.recientes.map((r) => `
+        <tr>
+          <td class="mono">${esc(r.id_interaccion)}</td>
+          <td><strong>${esc(r.alias)}</strong></td>
+          <td>${esc(r.canal)}</td>
+          <td>${esc(fmtTipo(r.tipo))}</td>
+          <td>${esc(fmtTema(r.tema))}</td>
+          <td>${esc(limpiarTexto(r.dispositivo))}</td>
+          <td>${fmtOpinionBadge(r.sentimiento)}</td>
+          <td>${fmtNum(r.reacciones_recibidas)}</td>
+          <td>${esc(fmtFecha(r.timestamp_utc))}</td>
+        </tr>
+      `).join('');
+
+      renderResumenPrivacidadU000004(d);
+    }
+
+    function renderResumenPrivacidadU000004(d) {
+      const k = d.kpis;
+      const activos = (d.estatus.find((e) => e.nombre === 'activo') || {}).total || 0;
+      const riesgo = (d.estatus.find((e) => e.nombre === 'en_riesgo') || {}).total || 0;
+
+      document.getElementById('kpisMiembros').innerHTML = `
+        <div class="kpi-card navy"><div class="kpi-title">Total de Miembros</div><div class="kpi-val">${fmtNum(k.usuarios)}</div><div class="kpi-sub">${fmtNum(activos)} activos · ${fmtNum(riesgo)} en riesgo</div></div>
+        <div class="kpi-card teal"><div class="kpi-title">Creadores y Artistas</div><div class="kpi-val">${fmtNum(k.artistas)}</div><div class="kpi-sub">${((k.artistas / Math.max(1, k.usuarios)) * 100).toFixed(1)}% de la comunidad</div></div>
+        <div class="kpi-card ok"><div class="kpi-title">Ubicación Protegida</div><div class="kpi-val">${fmtNum(k.anonimizados)}</div><div class="kpi-sub">${fmtNum(k.con_consentimiento)} con permiso · ${k.geo_expuesta} expuestas</div></div>
+        <div class="kpi-card rose"><div class="kpi-title">Actividad Inusual</div><div class="kpi-val">${fmtNum(k.outliers)}</div><div class="kpi-sub">Miembros con volumen muy alto</div></div>
+      `;
+
+      document.getElementById('kpisCuarentena').innerHTML = `
+        <div class="kpi-card navy"><div class="kpi-title">Registros Recibidos</div><div class="kpi-val">${fmtNum(k.recibidas_total)}</div><div class="kpi-sub">Sin registros duplicados</div></div>
+        <div class="kpi-card"><div class="kpi-title">Aceptados (Válidos)</div><div class="kpi-val">${fmtNum(k.interacciones_global)}</div><div class="kpi-sub">Usuario confirmado en padrón (${((k.interacciones_global / Math.max(1, k.recibidas_total)) * 100).toFixed(1)}%)</div></div>
+        <div class="kpi-card amber"><div class="kpi-title">Apartados en Cuarentena</div><div class="kpi-val">${fmtNum(k.cuarentena_global)}</div><div class="kpi-sub">Motivo: Usuario no encontrado (${((k.cuarentena_global / Math.max(1, k.recibidas_total)) * 100).toFixed(1)}%)</div></div>
+        <div class="kpi-card teal"><div class="kpi-title">Ajustes de Calidad</div><div class="kpi-val">${fmtNum(d.resumen_etl.longitudes_corregidas)}</div><div class="kpi-sub">Conteos corregidos y ${fmtNum(k.anonimizados)} cuentas protegidas</div></div>
+      `;
+
+      const ej = d.ejemplo || {};
+      document.getElementById('evId').textContent = ej.id_usuario || 'U000004';
+      document.getElementById('evAlias').textContent = ej.alias || "AshCh'a30";
+      document.getElementById('evidenciaU000004').innerHTML = `
+        <div class="diff-box">
+          <h4>Antes (Archivo original recibido)</h4>
+          <div class="diff-kv">
+            <div><span>Permiso de ubicación</span><strong>No autorizado</strong></div>
+            <div><span>País y ciudad original</span><strong>México · Ciudad de México</strong></div>
+            <div><span>Coordenadas exactas</span><strong>Incluidas en archivo original</strong></div>
+            <div><span>Estado</span><span class="tag-badge warn">Riesgo de privacidad</span></div>
+          </div>
+        </div>
+        <div class="diff-box after">
+          <h4>Después (Registro guardado en el sistema)</h4>
+          <div class="diff-kv">
+            <div><span>Permiso de ubicación</span><strong>${ej.consentimiento_datos ? 'Autorizado' : 'No autorizado'}</strong></div>
+            <div><span>Ubicación guardada</span><strong>${ej.id_ubicacion === null || ej.id_ubicacion === undefined ? 'N/A (Excluida por privacidad)' : esc(ej.id_ubicacion)}</strong></div>
+            <div><span>Coordenadas guardadas</span><strong>${ej.latitud === null || ej.latitud === undefined ? 'N/A' : esc(ej.latitud)} · ${ej.longitud === null || ej.longitud === undefined ? 'N/A' : esc(ej.longitud)}</strong></div>
+            <div><span>Estado</span><span class="tag-badge ok">Privacidad protegida</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function cargarMiembros() {
+      if (!state.tablero) await cargarTablero();
+      const qs = new URLSearchParams({
+        q: document.getElementById('mBuscar').value.trim(),
+        estatus: document.getElementById('mEstatus').value,
+        plataforma: document.getElementById('mPlataforma').value,
+        consentimiento: document.getElementById('mConsent').value,
+        outlier: document.getElementById('mOutlier').checked ? '1' : '',
+        pagina: String(state.mPagina),
+      });
+      const data = await apiFetch(`/api/usuarios?${qs.toString()}`);
+      document.getElementById('tbodyMiembros').innerHTML = data.filas.map((u) => {
+        const estCls = u.estatus === 'activo' ? 'ok' : (u.estatus === 'en_riesgo' ? 'warn' : 'muted');
+        const ubicacionHtml = u.ubicacion_privada || !u.consentimiento_datos
+          ? '<span class="tag-badge muted">N/A (Privado)</span>'
+          : `${esc(u.ciudad || 'N/A')}${u.ciudad && u.pais ? ', ' : ''}${esc(u.pais || '')}`;
+        return `
+          <tr>
+            <td class="mono">${esc(u.id_usuario)}</td>
+            <td>
+              <strong>${esc(u.alias)}</strong>
+              ${u.es_outlier_actividad ? '<span class="tag-badge danger" style="margin-left:5px;">Actividad inusual</span>' : ''}
+              ${u.es_artista ? '<span class="tag-badge teal" style="margin-left:5px;">Artista</span>' : ''}
+            </td>
+            <td>${esc(limpiarTexto(u.especie_fursona))} · ${esc(u.rango_edad)}</td>
+            <td>${esc(limpiarTexto(u.interes_principal))}</td>
+            <td>${esc(u.plataforma_principal)}</td>
+            <td>${ubicacionHtml}</td>
+            <td>${fmtNum(u.mensajes_30d)} mensajes · ${fmtNum(u.reacciones_30d)} reacciones</td>
+            <td>${fmtOpinionBadge(u.sentimiento_promedio)}</td>
+            <td><span class="tag-badge ${estCls}">${esc(fmtEstatus(u.estatus))}</span></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="9">Sin coincidencias para los filtros actuales.</td></tr>';
+
+      document.getElementById('pagMiembrosInfo').textContent = `Total: ${fmtNum(data.total)} miembros · Página ${data.pagina} de ${data.paginas}`;
+      document.getElementById('mPrev').disabled = data.pagina <= 1;
+      document.getElementById('mNext').disabled = data.pagina >= data.paginas;
+    }
+
+    async function cargarCuarentena() {
+      if (!state.tablero) await cargarTablero();
+      const qs = new URLSearchParams({
+        q: document.getElementById('qBuscar').value.trim(),
+        canal: document.getElementById('qCanal').value,
+        estado: document.getElementById('qEstado').value,
+        pagina: String(state.qPagina),
+      });
+      const data = await apiFetch(`/api/cuarentena?${qs.toString()}`);
+      const esAdmin = state.usuario?.rol === 'admin';
+      document.getElementById('badgeModoCuarentena').textContent = `${fmtNum(data.total)} registros en revisión`;
+
+      document.getElementById('tbodyCuarentena').innerHTML = data.filas.map((q) => {
+        const estCtrl = esAdmin
+          ? `<select class="select-ctrl q-estado-sel" data-id="${esc(q.id_interaccion)}" style="padding:4px 8px;font-size:12px;">
+              ${['en_cuarentena', 'pendiente', 'revisado', 'descartado'].map((st) => (
+                `<option value="${st}" ${q.estado_revision === st ? 'selected' : ''}>${fmtEstadoRev(st)}</option>`
+              )).join('')}
+            </select>`
+          : `<span class="tag-badge warn">${esc(fmtEstadoRev(q.estado_revision))}</span>`;
+        return `
+          <tr>
+            <td class="mono">${esc(q.id_interaccion)}</td>
+            <td class="mono">${esc(q.id_usuario_reportado || 'N/A')}</td>
+            <td><span class="tag-badge danger">${esc(fmtMotivo(q.motivo_rechazo))}</span></td>
+            <td>${esc(q.canal || 'N/A')}</td>
+            <td><strong>${esc(fmtTipo(q.tipo))}</strong><div class="card-sub">${esc(fmtTema(q.tema))}</div></td>
+            <td>${fmtOpinionBadge(q.sentimiento)}</td>
+            <td>${estCtrl}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="7">Sin registros apartados para el filtro aplicado.</td></tr>';
+
+      document.querySelectorAll('.q-estado-sel').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          try {
+            await apiFetch('/api/cuarentena/estado', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id_interaccion: sel.dataset.id, estado_revision: sel.value }),
+            });
+          } catch (err) {
+            mostrarToast(err.message);
+            cargarCuarentena();
+          }
+        });
+      });
+
+      document.getElementById('pagCuarentenaInfo').textContent = `Total: ${fmtNum(data.total)} registros · Página ${data.pagina} de ${data.paginas}`;
+      document.getElementById('qPrev').disabled = data.pagina <= 1;
+      document.getElementById('qNext').disabled = data.pagina >= data.paginas;
+    }
+
+    async function cargarAdmin() {
+      const data = await apiFetch('/api/admin');
+      const envOk = Object.values(data.seguridad?.variables_entorno || {}).every(Boolean);
+
+      document.getElementById('adminChecklist').innerHTML = `
+        <div class="mini-item"><span>Verificación en la nube</span><strong>Cuentas validadas de forma remota</strong></div>
+        <div class="mini-item"><span>Cifrado de contraseñas</span><strong>Claves protegidas de forma irreversible</strong></div>
+        <div class="mini-item"><span>Sesiones activas</span><strong>Acceso protegido con cierre inmediato</strong></div>
+        <div class="mini-item"><span>Control de permisos</span><strong>Separación entre Administrador y Consulta</strong></div>
+        <div class="mini-item"><span>Resguardo de accesos</span><span class="tag-badge ${envOk ? 'ok' : 'warn'}">${envOk ? 'Configuración protegida' : 'Revisar servidor'}</span></div>
+      `;
+
+      document.getElementById('tbodyAdmin').innerHTML = data.cuentas.map((c) => {
+        const esYo = Number(c.id_admin) === Number(state.usuario.id_admin);
+        const activo = Number(c.activo) === 1;
+        return `
+          <tr>
+            <td class="mono">${c.id_admin}</td>
+            <td><strong>${esc(c.nombre)}</strong>${esYo ? ' <span class="tag-badge">Tú</span>' : ''}</td>
+            <td>${esc(c.correo)}</td>
+            <td><span class="tag-badge ${c.rol === 'admin' ? '' : 'muted'}">${esc(fmtRol(c.rol))}</span></td>
+            <td><span class="tag-badge ${activo ? 'ok' : 'danger'}">${activo ? 'Activo' : 'Inactivo'}</span></td>
+            <td>${esc(fmtFecha(c.creado_en))}</td>
+            <td>
+              ${esYo ? '<span class="card-sub">Sesión actual</span>' : `
+                <button type="button" class="btn-outline btn-toggle-activo" data-id="${c.id_admin}" data-next="${activo ? 0 : 1}">
+                  ${activo ? 'Desactivar' : 'Activar'}
+                </button>
+              `}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.btn-toggle-activo').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await apiFetch(`/api/admin/usuarios/${btn.dataset.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ activo: Number(btn.dataset.next) }),
+          });
+          cargarAdmin();
+        });
+      });
+    }
+
+    // Eventos globales
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => cambiarVista(btn.dataset.view, true));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (state.ws) state.ws.close(1000, 'Cierre de sesión');
+      await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+      window.location.replace('/login');
+    });
+
+    document.getElementById('filtroCanal').addEventListener('change', (e) => {
+      state.filtroCanal = e.target.value;
+      cargarTablero();
+    });
+    document.getElementById('filtroTema').addEventListener('change', (e) => {
+      state.filtroTema = e.target.value;
+      cargarTablero();
+    });
+    document.getElementById('btnLimpiarResumen').addEventListener('click', () => {
+      state.filtroCanal = '';
+      state.filtroTema = '';
+      cargarTablero();
+    });
+    document.querySelectorAll('[data-modo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.modo = btn.dataset.modo;
+        document.querySelectorAll('[data-modo]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (state.tablero) renderResumen(state.tablero);
+      });
+    });
+
+    ['mBuscar', 'mEstatus', 'mPlataforma', 'mConsent', 'mOutlier'].forEach((id) => {
+      document.getElementById(id).addEventListener(id === 'mBuscar' ? 'input' : 'change', () => {
+        state.mPagina = 1;
+        cargarMiembros();
+      });
+    });
+    document.getElementById('mPrev').addEventListener('click', () => { if (state.mPagina > 1) { state.mPagina--; cargarMiembros(); } });
+    document.getElementById('mNext').addEventListener('click', () => { state.mPagina++; cargarMiembros(); });
+
+    ['qBuscar', 'qCanal', 'qEstado'].forEach((id) => {
+      document.getElementById(id).addEventListener(id === 'qBuscar' ? 'input' : 'change', () => {
+        state.qPagina = 1;
+        cargarCuarentena();
+      });
+    });
+    document.getElementById('qPrev').addEventListener('click', () => { if (state.qPagina > 1) { state.qPagina--; cargarCuarentena(); } });
+    document.getElementById('qNext').addEventListener('click', () => { state.qPagina++; cargarCuarentena(); });
+
+    document.getElementById('nuevoAdminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('adminFormAlert');
+      alertBox.className = 'alert-banner';
+      alertBox.textContent = '';
+      try {
+        await apiFetch('/api/admin/usuarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: document.getElementById('newNombre').value.trim(),
+            correo: document.getElementById('newCorreo').value.trim(),
+            clave: document.getElementById('newClave').value,
+            rol: document.getElementById('newRol').value,
+          }),
+        });
+        e.target.reset();
+        alertBox.className = 'alert-banner alert-ok visible';
+        alertBox.textContent = 'Cuenta creada y protegida correctamente.';
+        cargarAdmin();
+      } catch (err) {
+        alertBox.className = 'alert-banner alert-error visible';
+        alertBox.textContent = err.message;
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const vista = PATH_TO_VIEW[window.location.pathname] || 'resumen';
+      cambiarVista(vista, false);
+    });
+
+    (async function init() {
+      try {
+        const yo = await apiFetch('/api/yo');
+        state.usuario = yo.usuario;
+        document.getElementById('userName').textContent = yo.usuario.nombre;
+        document.getElementById('userRole').textContent = fmtRol(yo.usuario.rol);
+        if (yo.usuario.rol === 'admin') {
+          document.getElementById('tabAdmin').style.display = 'inline-block';
+        }
+        conectarWebSocket();
+        const inicial = PATH_TO_VIEW[window.location.pathname] || 'resumen';
+        cambiarVista(inicial, false);
+      } catch (_err) {
+        window.location.replace('/login');
+      }
+    })();
+  </script>
+</body>
+</html>

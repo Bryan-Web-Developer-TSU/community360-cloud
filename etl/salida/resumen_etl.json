@@ -1,0 +1,136 @@
+{
+  "id_ejecucion_etl": "etl_20261120_01",
+  "ejecutado_en": "2026-11-21T01:15:09Z",
+  "estado": "COMPLETADO",
+  "resumen_usuarios": {
+    "recibidos": 1068,
+    "duplicados": 0,
+    "aceptados_sql": 1068,
+    "anonimizados": 171,
+    "outliers": 3,
+    "ids_outlier": [
+      "U000002",
+      "U000169",
+      "U000483"
+    ]
+  },
+  "resumen_interacciones": {
+    "recibidas": 1000,
+    "duplicadas": 0,
+    "aceptadas_sql": 207,
+    "cuarentena": 793,
+    "longitudes_corregidas": 144,
+    "alertas_temporales": 4,
+    "idioma_constante": [
+      "es"
+    ]
+  },
+  "agregados_cuarentena": {
+    "total": 793,
+    "suma_sentimiento": 201.66,
+    "positivas": 577,
+    "negativas": 216,
+    "suma_reacciones": 2026,
+    "por_canal": {
+      "Instagram": 129,
+      "Facebook": 174,
+      "TikTok": 113,
+      "Telegram": 234,
+      "Discord": 61,
+      "Twitter/X": 82
+    },
+    "por_tipo": {
+      "reaccion": 111,
+      "comentario": 195,
+      "mensaje": 359,
+      "respuesta_encuesta": 90,
+      "rsvp_evento": 38
+    },
+    "por_tema": {
+      "reglas_moderacion": 138,
+      "videojuegos": 104,
+      "memes_humor": 91,
+      "arte_comisiones": 163,
+      "eventos_convenciones": 125,
+      "musica": 50,
+      "seguridad_privacidad": 57,
+      "fursuits": 65
+    }
+  },
+  "alertas_detectadas": [
+    {
+      "id": "I0001639",
+      "id_usuario": "U000642",
+      "regla": "TS_BEFORE_JOIN",
+      "timestamp": "2026-10-16T12:58:09Z",
+      "fecha_ingreso": "2026-10-28"
+    },
+    {
+      "id": "I0000129",
+      "id_usuario": "U000002",
+      "regla": "TS_BEFORE_JOIN",
+      "timestamp": "2026-10-10T02:00:45Z",
+      "fecha_ingreso": "2026-10-11"
+    },
+    {
+      "id": "I0002648",
+      "id_usuario": "U000308",
+      "regla": "TS_BEFORE_JOIN",
+      "timestamp": "2026-10-13T20:10:19Z",
+      "fecha_ingreso": "2026-11-02"
+    },
+    {
+      "id": "I0008319",
+      "id_usuario": "U000308",
+      "regla": "TS_BEFORE_JOIN",
+      "timestamp": "2026-11-01T09:35:47Z",
+      "fecha_ingreso": "2026-11-02"
+    }
+  ],
+  "privacidad_local": {
+    "sin_consentimiento": 171,
+    "con_geo_todavia": 0,
+    "ids": []
+  },
+  "ejemplo_anonimo": "U000004 AshCh'a30",
+  "carga_nube": {
+    "turso": {
+      "estado": "CARGADA",
+      "motor": "turso",
+      "base": "miniproyecto-bryanbastarrachea",
+      "region": "aws-ca-central-1",
+      "tablas": [
+        "admin_usuarios",
+        "canales",
+        "dispositivos",
+        "etiquetas",
+        "interaccion_etiqueta",
+        "interacciones",
+        "temas",
+        "tipos_interaccion",
+        "ubicaciones",
+        "usuarios"
+      ],
+      "usuarios": 1068,
+      "interacciones": 207,
+      "etiquetas_puente": 318,
+      "ubicaciones": 21,
+      "sin_consentimiento_con_geo": 0,
+      "U000004": [
+        "U000004",
+        "AshCh'a30",
+        "",
+        "",
+        ""
+      ]
+    },
+    "tidb": {
+      "estado": "NO_USADA",
+      "motivo": "el registro de TiDB Cloud no terminó; el SQL quedó en Turso"
+    },
+    "firestore": {
+      "estado": "OMITIDA",
+      "motivo": "falta GOOGLE_APPLICATION_CREDENTIALS"
+    }
+  }
+}

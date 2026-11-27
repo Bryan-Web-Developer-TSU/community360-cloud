@@ -1,0 +1,208 @@
+﻿id_interaccion,id_usuario,timestamp_utc,canal,tipo,tema,dispositivo,texto,sentimiento,reacciones_recibidas,etiquetas,alerta_temporal
+I0001825,U000852,2026-10-28 16:59:03,Facebook,comentario,musica,Android,¿Alguien conoce bandas locales de la región?,0.86,2,,0
+I0004013,U000176,2026-10-28 12:00:28,Instagram,mensaje,eventos_convenciones,Android,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.23,5,juegos|reglas|aviso,0
+I0003658,U000285,2026-10-16 22:29:37,Twitter/X,comentario,videojuegos,Android,¿Quién juega esta noche? Armamos sala.,0.69,0,,0
+I0000521,U000849,2026-11-06 22:51:00,Instagram,comentario,fursuits,Android,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.56,3,evento|arte|aviso,0
+I0004553,U000828,2026-10-13 04:45:29,Facebook,mensaje,fursuits,Android,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.19,4,musica,0
+I0001675,U000169,2026-10-18 02:15:40,Facebook,mensaje,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.59,1,aviso|reglas|musica,0
+I0005882,U000361,2026-10-26 06:53:00,Instagram,mensaje,reglas_moderacion,iOS,Gracias a los admins por resolver el conflicto rápido.,0.87,1,,0
+I0009892,U000495,2026-10-25 23:29:02,TikTok,respuesta_encuesta,arte_comisiones,Escritorio,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.83,3,,0
+I0005926,U000259,2026-11-07 21:14:24,Telegram,reaccion,eventos_convenciones,iOS,,-0.2,1,evento|reglas|aviso,0
+I0003151,U000002,2026-10-21 13:47:32,TikTok,mensaje,videojuegos,Android,¿Quién juega esta noche? Armamos sala.,0.61,2,juegos,0
+I0001140,U001006,2026-10-27 12:35:27,Telegram,comentario,videojuegos,iOS,¿Quién juega esta noche? Armamos sala.,0.34,0,juegos,0
+I0003734,U000329,2026-10-13 18:58:01,Telegram,respuesta_encuesta,arte_comisiones,Escritorio,"Abro comisiones esta semana, escríbanme por privado.",0.35,7,,0
+I0003815,U000208,2026-10-24 15:07:56,Telegram,respuesta_encuesta,arte_comisiones,Android,"Abro comisiones esta semana, escríbanme por privado.",0.68,1,humor|juegos,0
+I0001655,U000477,2026-10-19 23:08:50,Twitter/X,mensaje,eventos_convenciones,Web,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.85,7,evento|juegos,0
+I0001170,U000002,2026-10-25 16:55:54,Twitter/X,respuesta_encuesta,videojuegos,Escritorio,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.64,0,aviso|arte|humor,0
+I0008752,U000002,2026-10-19 09:35:09,TikTok,comentario,musica,iOS,¿Alguien conoce bandas locales de la región?,0.17,2,evento|musica|reglas,0
+I0002678,U000845,2026-10-20 01:42:53,Instagram,mensaje,seguridad_privacidad,Android,"Buen aviso sobre estafas de comisiones, gracias.",0.67,1,musica,0
+I0005314,U000678,2026-10-10 21:46:17,Twitter/X,comentario,arte_comisiones,Android,"Abro comisiones esta semana, escríbanme por privado.",0.65,1,evento|humor|aviso,0
+I0003753,U000483,2026-10-30 10:53:48,Telegram,mensaje,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.44,0,humor|juegos,0
+I0003457,U000521,2026-10-25 03:16:42,Facebook,reaccion,fursuits,Android,,0.76,0,evento|humor|arte,0
+I0003484,U000483,2026-10-12 21:37:54,Telegram,mensaje,arte_comisiones,Android,Pagué una comisión hace semanas y el artista no responde.,-0.77,3,evento|reglas,0
+I0006483,U000375,2026-10-19 19:02:48,Facebook,mensaje,seguridad_privacidad,Web,"Alguien filtró capturas privadas del grupo, necesitamos más seguridad.",-0.79,3,aviso|arte,0
+I0004340,U000997,2026-10-26 16:59:39,Facebook,mensaje,reglas_moderacion,iOS,Me gusta que ahora haya reglas claras en el grupo.,0.19,3,musica|aviso|reglas,0
+I0009198,U000002,2026-10-26 08:55:11,Facebook,respuesta_encuesta,musica,iOS,"Les comparto mi playlist para dibujar, está bien chida.",0.63,1,,0
+I0009578,U000285,2026-10-28 12:23:30,Telegram,reaccion,reglas_moderacion,Android,,0.42,2,arte|reglas,0
+I0002267,U001044,2026-10-16 11:23:13,Instagram,comentario,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.77,5,arte|reglas|aviso,0
+I0001490,U000078,2026-10-31 17:19:51,Discord,mensaje,eventos_convenciones,Android,"La última meet estuvo increíble, gracias a quienes organizaron.",0.94,4,,0
+I0006917,U000641,2026-10-29 09:50:28,Telegram,comentario,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.52,0,juegos,0
+I0009772,U000145,2026-10-15 18:55:32,Telegram,mensaje,eventos_convenciones,Android,El lugar de la reunión quedó muy lejos para quienes venimos de otros estados.,-0.79,2,evento|arte,0
+I0001041,U000878,2026-10-18 21:05:57,Instagram,reaccion,videojuegos,Android,,0.65,5,evento|musica|humor,0
+I0006253,U000350,2026-10-21 05:06:26,Facebook,comentario,reglas_moderacion,Escritorio,Me gusta que ahora haya reglas claras en el grupo.,0.28,0,juegos|evento|arte,0
+I0008670,U000172,2026-10-14 09:06:54,Twitter/X,mensaje,videojuegos,iOS,"Recomiendo este RPG indie, tiene temática de animales.",0.52,4,juegos|arte,0
+I0001877,U000654,2026-10-23 08:53:52,Instagram,mensaje,reglas_moderacion,Android,Hay demasiado spam en el grupo últimamente.,-0.55,1,humor,0
+I0004809,U001057,2026-10-16 10:27:23,Instagram,mensaje,videojuegos,Android,"Recomiendo este RPG indie, tiene temática de animales.",0.46,7,evento|juegos,0
+I0000054,U000661,2026-11-02 21:28:51,Telegram,mensaje,reglas_moderacion,Android,Siento que la moderación tarda mucho en responder.,-0.6,2,,0
+I0001291,U000002,2026-11-08 23:25:39,Instagram,mensaje,eventos_convenciones,Android,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.7,3,evento|arte|reglas,0
+I0001404,U000924,2026-11-06 15:38:28,Telegram,mensaje,reglas_moderacion,iOS,Me gusta que ahora haya reglas claras en el grupo.,0.66,2,reglas|evento|arte,0
+I0002061,U000259,2026-10-30 23:46:13,Telegram,reaccion,arte_comisiones,iOS,,0.55,2,,0
+I0003471,U000103,2026-11-01 18:24:47,TikTok,comentario,arte_comisiones,Android,"Abro comisiones esta semana, escríbanme por privado.",0.34,0,,0
+I0005108,U000558,2026-10-20 22:44:02,TikTok,comentario,arte_comisiones,Android,¿Recomiendan algún artista para una referencia de fursona?,0.8,2,,0
+I0001050,U000002,2026-11-03 04:02:49,Telegram,comentario,arte_comisiones,iOS,"Abro comisiones esta semana, escríbanme por privado.",0.83,0,,0
+I0005540,U000150,2026-10-23 12:56:14,Facebook,comentario,seguridad_privacidad,Android,Recuerden no compartir su ubicación exacta en público.,0.56,1,humor|musica,0
+I0003609,U000208,2026-11-07 15:36:37,Telegram,reaccion,seguridad_privacidad,iOS,,0.8,0,humor|musica|reglas,0
+I0000118,U000840,2026-10-20 13:11:18,Discord,mensaje,eventos_convenciones,Android,"Cambiaron la fecha del evento otra vez, así es imposible planear.",-0.89,0,musica,0
+I0008424,U000659,2026-10-12 10:57:53,Facebook,mensaje,videojuegos,Web,¿Quién juega esta noche? Armamos sala.,0.33,0,aviso|reglas|humor,0
+I0009441,U000868,2026-10-26 14:07:43,Facebook,mensaje,eventos_convenciones,Android,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.75,3,musica|aviso,0
+I0007745,U000884,2026-10-22 01:58:07,Instagram,mensaje,seguridad_privacidad,Escritorio,"Alguien filtró capturas privadas del grupo, necesitamos más seguridad.",-0.72,1,musica,0
+I0003982,U000425,2026-11-08 10:04:56,Facebook,mensaje,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.73,0,reglas|aviso,0
+I0003120,U000257,2026-10-30 13:15:13,Facebook,mensaje,arte_comisiones,Android,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.41,6,aviso,0
+I0005805,U001007,2026-10-14 05:07:12,Discord,reaccion,reglas_moderacion,Android,,0.28,1,evento,0
+I0006597,U000495,2026-10-15 00:15:10,Telegram,reaccion,videojuegos,Android,,0.79,0,arte|evento|humor,0
+I0003117,U000012,2026-11-04 18:11:17,Facebook,mensaje,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.28,2,arte,0
+I0002297,U000124,2026-11-04 02:28:43,Twitter/X,mensaje,eventos_convenciones,Android,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.47,0,,0
+I0007261,U000678,2026-11-03 20:26:27,Facebook,reaccion,memes_humor,Android,,0.18,0,humor|reglas,0
+I0007887,U000507,2026-11-08 23:50:15,Telegram,mensaje,reglas_moderacion,iOS,Gracias a los admins por resolver el conflicto rápido.,0.65,0,,0
+I0006210,U000660,2026-10-30 23:12:18,Facebook,respuesta_encuesta,eventos_convenciones,iOS,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.61,1,evento,0
+I0007455,U000139,2026-10-21 20:56:56,Twitter/X,mensaje,reglas_moderacion,Android,Me gusta que ahora haya reglas claras en el grupo.,0.46,0,evento,0
+I0009106,U000924,2026-10-31 14:40:30,Telegram,mensaje,fursuits,Android,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.41,5,reglas|aviso|humor,0
+I0000822,U000483,2026-10-19 07:45:51,Facebook,reaccion,musica,Android,,0.37,2,humor|reglas|juegos,0
+I0007812,U000865,2026-10-25 10:40:30,Telegram,mensaje,reglas_moderacion,Escritorio,Hay demasiado spam en el grupo últimamente.,-0.88,3,,0
+I0009750,U000145,2026-10-17 17:18:44,Telegram,comentario,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.8,0,,0
+I0009486,U000169,2026-10-23 18:47:47,Facebook,mensaje,reglas_moderacion,Web,Hay demasiado spam en el grupo últimamente.,-0.29,1,arte|evento,0
+I0006869,U000581,2026-11-05 16:46:51,TikTok,mensaje,eventos_convenciones,iOS,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.51,0,evento|musica,0
+I0004273,U000483,2026-11-05 17:42:54,Telegram,comentario,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.46,6,reglas|aviso|musica,0
+I0005148,U000169,2026-10-16 16:02:15,Telegram,reaccion,videojuegos,Android,,0.6,0,musica,0
+I0006485,U000440,2026-11-07 22:17:20,Telegram,comentario,arte_comisiones,Escritorio,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.27,1,reglas|evento,0
+I0001639,U000642,2026-10-16 12:58:09,Facebook,mensaje,reglas_moderacion,Android,Me gusta que ahora haya reglas claras en el grupo.,0.18,2,juegos|evento,1
+I0003493,U000213,2026-10-12 14:35:53,Twitter/X,comentario,eventos_convenciones,Android,"La última meet estuvo increíble, gracias a quienes organizaron.",0.83,0,aviso|juegos,0
+I0004670,U000286,2026-11-03 22:37:32,TikTok,respuesta_encuesta,arte_comisiones,iOS,¿Recomiendan algún artista para una referencia de fursona?,0.89,4,arte,0
+I0000129,U000002,2026-10-10 02:00:45,Telegram,reaccion,videojuegos,Android,,0.92,7,juegos|aviso,1
+I0009087,U000738,2026-11-07 20:08:28,Facebook,respuesta_encuesta,seguridad_privacidad,Android,Recuerden no compartir su ubicación exacta en público.,0.76,2,,0
+I0001892,U000868,2026-10-29 15:36:56,Instagram,comentario,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.59,2,,0
+I0001754,U000002,2026-11-07 22:10:09,Twitter/X,mensaje,musica,Android,"Les comparto mi playlist para dibujar, está bien chida.",0.34,6,arte|reglas,0
+I0004463,U000759,2026-10-26 18:13:10,Telegram,mensaje,fursuits,Web,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.83,8,,0
+I0004617,U000598,2026-10-15 13:24:55,Facebook,mensaje,eventos_convenciones,Escritorio,"La última meet estuvo increíble, gracias a quienes organizaron.",0.25,7,evento|reglas|juegos,0
+I0003451,U000380,2026-10-27 09:37:49,Instagram,rsvp_evento,arte_comisiones,Android,¿Recomiendan algún artista para una referencia de fursona?,0.5,3,juegos|reglas,0
+I0002648,U000308,2026-10-13 20:10:19,Instagram,mensaje,memes_humor,iOS,"Mejor sticker pack de la semana, sin discusión.",0.35,0,evento|juegos,1
+I0002089,U000058,2026-10-25 01:37:59,Instagram,reaccion,videojuegos,Android,,0.33,3,musica|arte|humor,0
+I0002663,U000235,2026-11-02 01:36:08,Facebook,respuesta_encuesta,arte_comisiones,Escritorio,Pagué una comisión hace semanas y el artista no responde.,-0.81,0,juegos,0
+I0002939,U000036,2026-10-22 16:56:28,Telegram,reaccion,arte_comisiones,Android,,0.27,5,humor|musica,0
+I0005443,U001012,2026-10-26 20:34:44,Telegram,mensaje,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.56,5,,0
+I0006746,U000840,2026-10-27 11:07:12,Twitter/X,mensaje,arte_comisiones,Android,¿Recomiendan algún artista para una referencia de fursona?,0.39,12,,0
+I0001772,U000187,2026-10-12 13:48:59,Instagram,mensaje,arte_comisiones,Android,Pagué una comisión hace semanas y el artista no responde.,-0.47,1,arte|evento|juegos,0
+I0000635,U000866,2026-10-18 05:58:51,Instagram,reaccion,fursuits,Android,,0.34,4,evento,0
+I0005001,U000495,2026-10-15 23:53:10,Telegram,mensaje,eventos_convenciones,Android,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.91,0,,0
+I0003729,U000944,2026-11-05 15:53:49,Facebook,comentario,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.76,9,evento,0
+I0005379,U000493,2026-10-14 05:56:25,Discord,comentario,reglas_moderacion,iOS,Gracias a los admins por resolver el conflicto rápido.,0.65,1,aviso,0
+I0001138,U000917,2026-10-25 16:55:38,Telegram,comentario,eventos_convenciones,Escritorio,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.37,0,juegos|evento,0
+I0005754,U000011,2026-10-28 01:14:28,Telegram,mensaje,arte_comisiones,Web,"Abro comisiones esta semana, escríbanme por privado.",0.95,1,evento|aviso|humor,0
+I0008347,U000477,2026-10-21 02:58:14,TikTok,mensaje,memes_humor,Escritorio,"Ese chiste ya está muy gastado, cambien de tema.",-0.63,1,arte|musica,0
+I0001890,U000091,2026-10-27 17:43:35,Facebook,comentario,seguridad_privacidad,iOS,"Buen aviso sobre estafas de comisiones, gracias.",0.48,1,arte|juegos,0
+I0004350,U000292,2026-10-19 10:03:22,Discord,comentario,seguridad_privacidad,Android,Recuerden no compartir su ubicación exacta en público.,0.61,0,humor|musica,0
+I0009775,U000381,2026-11-04 03:55:58,Telegram,mensaje,musica,Escritorio,¿Alguien conoce bandas locales de la región?,0.64,4,reglas,0
+I0007150,U000274,2026-10-16 11:06:04,Telegram,mensaje,seguridad_privacidad,iOS,"Buen aviso sobre estafas de comisiones, gracias.",0.93,4,juegos,0
+I0007145,U000039,2026-10-19 06:59:10,Telegram,mensaje,seguridad_privacidad,Web,"Buen aviso sobre estafas de comisiones, gracias.",0.42,5,arte|reglas,0
+I0005968,U000014,2026-10-19 08:59:15,Facebook,respuesta_encuesta,arte_comisiones,iOS,"Abro comisiones esta semana, escríbanme por privado.",0.68,1,humor|evento,0
+I0004921,U000002,2026-11-07 01:14:33,TikTok,mensaje,arte_comisiones,iOS,¿Recomiendan algún artista para una referencia de fursona?,0.95,1,reglas,0
+I0008309,U000820,2026-10-16 11:39:31,Instagram,comentario,arte_comisiones,Web,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.78,1,juegos|arte|aviso,0
+I0005345,U000190,2026-11-04 18:45:43,Telegram,mensaje,fursuits,Web,Los fursuits profesionales están carísimos para nuestra región.,-0.83,3,musica|arte,0
+I0009325,U001045,2026-10-23 10:19:06,TikTok,comentario,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.58,1,humor,0
+I0004979,U000917,2026-11-04 07:24:21,Telegram,reaccion,reglas_moderacion,iOS,,-0.79,7,evento|arte,0
+I0005280,U001055,2026-10-24 14:00:55,Telegram,respuesta_encuesta,memes_humor,Android,"Mejor sticker pack de la semana, sin discusión.",0.86,2,reglas,0
+I0007619,U000483,2026-10-26 08:57:54,Facebook,mensaje,fursuits,Android,"Terminé mi cabeza de cartón, ¿qué les parece el resultado?",0.9,1,,0
+I0003502,U000924,2026-10-11 17:12:04,Telegram,comentario,videojuegos,Web,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.61,0,reglas|evento|musica,0
+I0004650,U001064,2026-11-05 03:03:36,Facebook,rsvp_evento,fursuits,Android,"Terminé mi cabeza de cartón, ¿qué les parece el resultado?",0.27,0,juegos|humor|musica,0
+I0005492,U001057,2026-11-05 02:47:50,Telegram,comentario,seguridad_privacidad,Android,"Alguien filtró capturas privadas del grupo, necesitamos más seguridad.",-0.2,0,juegos,0
+I0005086,U000659,2026-10-26 04:33:04,TikTok,comentario,arte_comisiones,Escritorio,Pagué una comisión hace semanas y el artista no responde.,-0.81,0,arte,0
+I0000401,U000828,2026-11-03 05:47:37,Telegram,mensaje,seguridad_privacidad,Escritorio,"Buen aviso sobre estafas de comisiones, gracias.",0.47,0,arte|reglas|musica,0
+I0000758,U000653,2026-10-19 03:51:29,Instagram,mensaje,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.69,2,arte|evento,0
+I0004012,U000916,2026-10-16 11:52:29,Instagram,mensaje,seguridad_privacidad,Escritorio,Recuerden no compartir su ubicación exacta en público.,0.59,4,,0
+I0003998,U001057,2026-11-06 01:13:20,Facebook,comentario,musica,iOS,"Les comparto mi playlist para dibujar, está bien chida.",0.45,2,musica|reglas|juegos,0
+I0002418,U000003,2026-10-19 09:07:49,TikTok,rsvp_evento,arte_comisiones,Web,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.23,8,evento,0
+I0001747,U000667,2026-11-02 07:59:12,Telegram,comentario,videojuegos,iOS,¿Quién juega esta noche? Armamos sala.,0.48,0,aviso|evento,0
+I0006966,U000002,2026-10-26 08:58:44,Instagram,respuesta_encuesta,eventos_convenciones,iOS,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.32,2,arte|evento|aviso,0
+I0003586,U000951,2026-10-10 05:30:32,Facebook,comentario,videojuegos,Web,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.89,5,,0
+I0002882,U000002,2026-10-13 09:18:27,Telegram,mensaje,arte_comisiones,Web,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.72,3,evento|humor,0
+I0002185,U000578,2026-10-25 15:19:34,Twitter/X,mensaje,seguridad_privacidad,Android,"Buen aviso sobre estafas de comisiones, gracias.",0.6,6,aviso|arte|reglas,0
+I0007613,U001057,2026-10-11 18:12:43,Telegram,comentario,seguridad_privacidad,iOS,Recuerden no compartir su ubicación exacta en público.,0.88,2,,0
+I0009158,U001019,2026-10-11 16:40:26,Facebook,mensaje,eventos_convenciones,iOS,"La última meet estuvo increíble, gracias a quienes organizaron.",0.61,1,humor|evento|aviso,0
+I0008977,U000053,2026-10-24 23:39:28,Facebook,comentario,musica,Android,"Les comparto mi playlist para dibujar, está bien chida.",0.53,3,aviso|musica,0
+I0008541,U000749,2026-10-12 22:17:03,Telegram,mensaje,arte_comisiones,Web,"Abro comisiones esta semana, escríbanme por privado.",0.93,0,juegos,0
+I0005239,U000511,2026-10-18 19:43:43,Telegram,mensaje,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.21,3,arte|aviso,0
+I0001321,U000801,2026-10-23 05:32:40,Facebook,reaccion,reglas_moderacion,Android,,-0.73,1,humor|reglas|juegos,0
+I0006813,U000169,2026-10-28 02:20:16,Telegram,reaccion,fursuits,Android,,-0.89,11,humor|aviso|reglas,0
+I0006884,U000002,2026-10-24 20:51:40,Instagram,mensaje,videojuegos,Android,"Recomiendo este RPG indie, tiene temática de animales.",0.42,0,,0
+I0000321,U000292,2026-10-20 08:54:19,Twitter/X,comentario,fursuits,iOS,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.32,0,humor,0
+I0008948,U001037,2026-10-13 06:03:15,Facebook,comentario,reglas_moderacion,iOS,Gracias a los admins por resolver el conflicto rápido.,0.69,0,juegos|humor,0
+I0009884,U000192,2026-10-29 00:07:40,Instagram,mensaje,fursuits,Android,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.17,8,aviso|evento|humor,0
+I0000476,U000749,2026-10-10 23:34:05,Instagram,comentario,reglas_moderacion,iOS,Me gusta que ahora haya reglas claras en el grupo.,0.28,0,musica|aviso|reglas,0
+I0009698,U000186,2026-10-11 03:25:33,Discord,mensaje,reglas_moderacion,Escritorio,Gracias a los admins por resolver el conflicto rápido.,0.66,8,,0
+I0004134,U000408,2026-10-31 09:45:50,Discord,mensaje,eventos_convenciones,Web,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.49,0,evento|arte|musica,0
+I0007706,U000997,2026-10-29 03:00:08,Instagram,comentario,fursuits,Escritorio,Los fursuits profesionales están carísimos para nuestra región.,-0.46,9,juegos,0
+I0000660,U000423,2026-11-06 09:49:05,Discord,respuesta_encuesta,memes_humor,iOS,"Ese chiste ya está muy gastado, cambien de tema.",-0.2,1,humor,0
+I0009241,U001024,2026-10-18 21:03:07,Facebook,rsvp_evento,videojuegos,Android,"Recomiendo este RPG indie, tiene temática de animales.",0.68,7,musica|humor,0
+I0006044,U000523,2026-10-25 01:47:14,Telegram,reaccion,videojuegos,iOS,,0.51,1,arte|evento|aviso,0
+I0002684,U000329,2026-10-11 14:03:37,Telegram,reaccion,videojuegos,Android,,-0.43,1,,0
+I0005097,U000924,2026-10-18 10:32:18,Instagram,mensaje,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.69,0,reglas|humor|juegos,0
+I0006499,U000047,2026-10-16 11:24:01,Telegram,comentario,fursuits,Android,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.79,2,,0
+I0009838,U000174,2026-10-26 17:35:59,Instagram,mensaje,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.21,3,,0
+I0005591,U001057,2026-10-26 22:43:31,Discord,comentario,arte_comisiones,Escritorio,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.17,2,arte|musica|humor,0
+I0000208,U001044,2026-11-02 10:07:22,Telegram,respuesta_encuesta,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.33,0,arte|evento,0
+I0008032,U000367,2026-10-28 18:28:38,Telegram,comentario,memes_humor,Web,"Mejor sticker pack de la semana, sin discusión.",0.86,1,reglas,0
+I0004426,U000258,2026-10-29 08:09:18,Twitter/X,respuesta_encuesta,musica,Android,"Les comparto mi playlist para dibujar, está bien chida.",0.57,2,,0
+I0004398,U000702,2026-10-23 15:42:42,Discord,respuesta_encuesta,arte_comisiones,Web,¿Recomiendan algún artista para una referencia de fursona?,0.27,1,,0
+I0010000,U001055,2026-10-13 11:47:07,TikTok,comentario,eventos_convenciones,Android,"Cambiaron la fecha del evento otra vez, así es imposible planear.",-0.44,0,arte|humor|aviso,0
+I0009107,U000971,2026-10-22 11:37:58,Telegram,reaccion,eventos_convenciones,iOS,,0.84,3,musica|evento|humor,0
+I0008465,U000012,2026-10-12 17:30:53,Instagram,mensaje,memes_humor,Escritorio,Este meme me representa completamente jajaja.,0.59,1,aviso|arte,0
+I0009097,U000859,2026-10-25 16:05:13,TikTok,rsvp_evento,arte_comisiones,Android,"Abro comisiones esta semana, escríbanme por privado.",0.95,2,arte,0
+I0007801,U000483,2026-10-14 13:20:37,Telegram,comentario,eventos_convenciones,Escritorio,El lugar de la reunión quedó muy lejos para quienes venimos de otros estados.,-0.23,4,juegos,0
+I0005017,U000112,2026-11-06 08:02:33,Facebook,mensaje,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.23,3,arte,0
+I0006047,U000144,2026-11-03 11:50:33,Facebook,respuesta_encuesta,arte_comisiones,Android,"Abro comisiones esta semana, escríbanme por privado.",0.81,2,humor,0
+I0009069,U000659,2026-10-11 08:28:50,TikTok,mensaje,eventos_convenciones,Escritorio,"Cambiaron la fecha del evento otra vez, así es imposible planear.",-0.6,4,,0
+I0008699,U001000,2026-10-16 09:57:07,Twitter/X,mensaje,musica,Android,¿Alguien conoce bandas locales de la región?,0.31,11,reglas,0
+I0003778,U000865,2026-10-26 06:13:41,TikTok,comentario,reglas_moderacion,Android,Me gusta que ahora haya reglas claras en el grupo.,0.49,3,,0
+I0003156,U000108,2026-10-18 12:22:57,Twitter/X,mensaje,eventos_convenciones,iOS,"La última meet estuvo increíble, gracias a quienes organizaron.",0.83,1,,0
+I0005170,U000002,2026-10-18 06:50:45,TikTok,comentario,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.59,5,humor|evento,0
+I0003139,U000228,2026-10-20 06:39:05,Twitter/X,mensaje,musica,iOS,¿Alguien conoce bandas locales de la región?,0.84,0,aviso,0
+I0003546,U000717,2026-11-07 04:37:31,Twitter/X,mensaje,eventos_convenciones,Android,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.32,2,musica|arte|evento,0
+I0009778,U000267,2026-10-22 10:48:41,Facebook,rsvp_evento,memes_humor,Escritorio,Este meme me representa completamente jajaja.,0.8,0,evento,0
+I0001648,U000948,2026-11-02 18:58:21,Facebook,mensaje,eventos_convenciones,Android,El lugar de la reunión quedó muy lejos para quienes venimos de otros estados.,-0.86,0,,0
+I0000232,U000621,2026-10-31 04:03:17,TikTok,comentario,eventos_convenciones,Android,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.89,9,musica|juegos,0
+I0004659,U000015,2026-11-02 02:16:36,TikTok,mensaje,videojuegos,Android,¿Quién juega esta noche? Armamos sala.,0.29,0,aviso,0
+I0007691,U000849,2026-11-06 23:37:23,Telegram,reaccion,arte_comisiones,Android,,-0.36,0,arte|musica|juegos,0
+I0000842,U000436,2026-10-23 04:43:04,Telegram,respuesta_encuesta,reglas_moderacion,Android,Gracias a los admins por resolver el conflicto rápido.,0.63,0,evento,0
+I0002486,U000152,2026-10-30 03:14:38,Telegram,respuesta_encuesta,videojuegos,Android,"El servidor del juego estuvo caído toda la tarde, qué fastidio.",-0.53,0,evento,0
+I0002445,U000154,2026-10-14 02:11:31,Facebook,mensaje,seguridad_privacidad,Android,Recuerden no compartir su ubicación exacta en público.,0.92,0,,0
+I0009144,U000211,2026-10-13 12:49:16,Discord,comentario,musica,Web,¿Alguien conoce bandas locales de la región?,0.51,0,aviso|juegos|humor,0
+I0007382,U000865,2026-10-12 16:28:44,Facebook,mensaje,eventos_convenciones,Android,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.75,2,juegos,0
+I0004872,U000691,2026-10-19 11:41:02,Telegram,comentario,arte_comisiones,Android,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.67,6,evento|arte,0
+I0003405,U000257,2026-10-30 05:03:06,Discord,mensaje,memes_humor,Android,Este meme me representa completamente jajaja.,0.8,6,,0
+I0002574,U000030,2026-10-20 12:03:33,Twitter/X,comentario,seguridad_privacidad,iOS,Recuerden no compartir su ubicación exacta en público.,0.87,1,evento|musica,0
+I0003930,U000849,2026-11-01 05:36:06,TikTok,reaccion,seguridad_privacidad,Android,,0.45,14,juegos|humor|aviso,0
+I0002848,U001057,2026-11-08 03:38:44,Telegram,mensaje,videojuegos,Escritorio,¿Quién juega esta noche? Armamos sala.,0.65,0,,0
+I0004772,U000787,2026-10-17 14:15:35,Facebook,mensaje,videojuegos,iOS,"Recomiendo este RPG indie, tiene temática de animales.",0.91,1,,0
+I0007439,U000744,2026-11-07 19:50:19,Discord,reaccion,reglas_moderacion,Web,,0.53,0,reglas|arte|evento,0
+I0003825,U000468,2026-10-17 02:41:30,Telegram,mensaje,arte_comisiones,Android,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.22,1,humor|juegos|reglas,0
+I0004335,U000257,2026-10-27 21:58:49,Telegram,reaccion,reglas_moderacion,Android,,0.32,2,humor,0
+I0004353,U000996,2026-10-18 16:29:40,Telegram,mensaje,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.31,0,,0
+I0009326,U001062,2026-11-02 00:46:27,Facebook,mensaje,arte_comisiones,Android,¿Recomiendan algún artista para una referencia de fursona?,0.45,16,humor|aviso,0
+I0002038,U000002,2026-10-27 05:41:56,TikTok,comentario,reglas_moderacion,iOS,Me gusta que ahora haya reglas claras en el grupo.,0.77,4,arte,0
+I0006595,U000361,2026-10-11 09:54:04,Facebook,comentario,reglas_moderacion,Android,Siento que la moderación tarda mucho en responder.,-0.39,0,musica|evento,0
+I0009799,U000002,2026-10-20 16:30:13,TikTok,reaccion,videojuegos,Android,,0.74,0,aviso|humor|juegos,0
+I0007079,U001009,2026-10-24 10:13:47,Telegram,mensaje,arte_comisiones,Web,"Abro comisiones esta semana, escríbanme por privado.",0.92,10,,0
+I0004103,U001055,2026-10-24 20:34:11,Facebook,comentario,videojuegos,iOS,"Recomiendo este RPG indie, tiene temática de animales.",0.71,3,,0
+I0000424,U000521,2026-10-27 10:09:57,Telegram,mensaje,memes_humor,Android,Este meme me representa completamente jajaja.,0.25,7,humor|aviso,0
+I0009425,U000917,2026-11-05 02:04:51,Telegram,comentario,fursuits,Web,¿Dónde consiguen buen material para fursuit sin gastar tanto?,0.21,11,juegos|aviso,0
+I0009442,U000607,2026-10-23 17:33:12,Telegram,mensaje,reglas_moderacion,Android,Me gusta que ahora haya reglas claras en el grupo.,0.63,4,humor|aviso,0
+I0007246,U001064,2026-11-02 23:05:05,Twitter/X,reaccion,musica,iOS,,0.75,0,juegos,0
+I0005404,U000469,2026-10-20 02:48:38,Telegram,comentario,eventos_convenciones,iOS,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.9,3,arte,0
+I0008118,U000137,2026-10-24 07:02:47,Telegram,comentario,arte_comisiones,Android,"Vi que están usando arte sin dar créditos, eso no está bien.",-0.27,13,humor|juegos|musica,0
+I0004723,U000483,2026-10-10 16:03:38,Facebook,mensaje,reglas_moderacion,iOS,Me gusta que ahora haya reglas claras en el grupo.,0.51,3,reglas|musica|evento,0
+I0007452,U000914,2026-10-21 18:57:20,TikTok,mensaje,reglas_moderacion,Android,Hay demasiado spam en el grupo últimamente.,-0.16,4,arte|aviso,0
+I0007942,U000827,2026-11-03 17:34:42,Telegram,comentario,arte_comisiones,iOS,"Abro comisiones esta semana, escríbanme por privado.",0.84,2,,0
+I0002595,U000568,2026-10-21 15:10:16,Facebook,reaccion,arte_comisiones,Android,,0.82,0,,0
+I0006685,U000984,2026-11-05 03:01:19,Discord,mensaje,arte_comisiones,Android,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.37,0,evento|humor,0
+I0007484,U000916,2026-11-06 03:02:05,Instagram,comentario,eventos_convenciones,iOS,"Qué ganas de que llegue la próxima reunión, ¿ya hay fecha?",0.71,6,,0
+I0009032,U000924,2026-11-04 02:49:20,Facebook,respuesta_encuesta,memes_humor,Web,"Ese chiste ya está muy gastado, cambien de tema.",-0.83,0,juegos|evento,0
+I0003123,U000231,2026-10-26 07:24:41,Facebook,reaccion,arte_comisiones,iOS,,0.44,9,aviso|evento,0
+I0009821,U000966,2026-10-16 10:17:40,Telegram,reaccion,arte_comisiones,Android,,-0.27,0,arte,0
+I0002237,U000916,2026-10-27 23:28:46,Facebook,reaccion,memes_humor,iOS,,0.46,7,humor|aviso,0
+I0008319,U000308,2026-11-01 09:35:47,Telegram,respuesta_encuesta,eventos_convenciones,iOS,¿Alguien va a la convención de este año? Busco con quién compartir hospedaje.,0.48,3,,1
+I0004635,U000483,2026-10-26 08:43:09,Telegram,mensaje,memes_humor,iOS,"Ese chiste ya está muy gastado, cambien de tema.",-0.62,0,,0
+I0008904,U000863,2026-11-08 18:03:58,Facebook,reaccion,reglas_moderacion,Web,,0.94,9,arte|humor,0
+I0006181,U000849,2026-10-20 22:11:12,Facebook,mensaje,musica,Android,¿Alguien conoce bandas locales de la región?,0.92,3,aviso|humor,0
+I0003913,U000537,2026-10-10 22:40:46,Discord,respuesta_encuesta,arte_comisiones,Android,"Me encantó el arte que compartieron hoy, el estilo es buenísimo.",0.2,1,juegos|aviso,0
+I0000716,U000495,2026-10-24 00:19:48,TikTok,mensaje,seguridad_privacidad,Android,Recuerden no compartir su ubicación exacta en público.,0.88,10,musica,0
+I0002530,U000002,2026-10-26 02:45:33,Telegram,reaccion,arte_comisiones,iOS,,0.23,0,aviso|arte,0
