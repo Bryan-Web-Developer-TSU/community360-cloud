@@ -2,6 +2,10 @@
 
 Sistema web híbrido de análisis de datos comunitarios sobre **Turso Cloud** (modelo relacional normalizado de 10 tablas) y **Firebase Cloud Firestore / respaldo local de cuarentena** (auditoría de registros sin usuario validado), con autenticación **JWT + PBKDF2-HMAC-SHA256**, **API REST (FastAPI)** y **WebSockets en tiempo real**.
 
+- **Despliegue en Google Cloud Shell:** https://8080-cs-876f7836-e53d-4b56-9029-e0d1ee273406.cs-us-east1-rtep.cloudshell.dev/login
+- **Documentación OpenAPI / Swagger:** https://8080-cs-876f7836-e53d-4b56-9029-e0d1ee273406.cs-us-east1-rtep.cloudshell.dev/docs
+- **Documento Técnico Final (PDF):** [PROY_U3_Documento_Tecnico_Final_Bastarrachea_Bryan.pdf](PROY_U3_Documento_Tecnico_Final_Bastarrachea_Bryan.pdf)
+
 ---
 
 ## Arquitectura del Proyecto (Fases 1 a 6)
