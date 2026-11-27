@@ -5,8 +5,8 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://127.0.0.1:8765" },
-    { "key": "admin_email", "value": "admin@community360.local" },
+    { "key": "base_url", "value": "https://community360-cloud-4je9.onrender.com" },
+    { "key": "admin_email", "value": "LIZANDRO@gmail.com" },
     { "key": "admin_password", "value": "" },
     { "key": "token", "value": "" },
     { "key": "created_interaction_id", "value": "" }
