@@ -41,6 +41,7 @@ PBKDF2_ITER = 120_000
 ESTADOS_CUARENTENA = {"en_cuarentena", "pendiente", "revisado", "descartado"}
 ROLES_VALIDOS = {"admin", "consulta"}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+USER_RE = re.compile(r"^[A-Za-z0-9._-]{3,80}$")
 
 _ENV_LOADED = False
 _TURSO_SCHEMA_LOCK = threading.Lock()
@@ -718,16 +719,24 @@ async def websocket_tablero(websocket: WebSocket):
 
 @app.post("/api/login", tags=["Autenticación"])
 def api_login(payload: LoginPayload, request: Request):
-    correo = payload.correo.strip().lower()
+    identificador = payload.correo.strip().lower()
     clave = payload.clave
-    if not EMAIL_RE.match(correo) or not clave:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Formato de correo o contraseña inválido.")
+    if "@" in identificador:
+        formato_ok = bool(EMAIL_RE.match(identificador))
+        sql_login = "SELECT id_admin, correo, nombre, password_hash, rol, activo FROM admin_usuarios WHERE lower(correo) = lower(?)"
+    else:
+        formato_ok = bool(USER_RE.match(identificador))
+        sql_login = """
+            SELECT id_admin, correo, nombre, password_hash, rol, activo
+            FROM admin_usuarios
+            WHERE instr(correo, '@') > 1
+              AND lower(substr(correo, 1, instr(correo, '@') - 1)) = lower(?)
+        """
+    if not formato_ok or not clave:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Formato de usuario, correo o contraseña inválido.")
 
     try:
-        filas = turso_query(
-            "SELECT id_admin, correo, nombre, password_hash, rol, activo FROM admin_usuarios WHERE lower(correo) = lower(?)",
-            (correo,),
-        )
+        filas = turso_query(sql_login, (identificador,))
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

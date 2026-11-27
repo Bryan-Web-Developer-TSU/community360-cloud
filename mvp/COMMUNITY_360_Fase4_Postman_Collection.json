@@ -6,7 +6,7 @@
   },
   "variable": [
     { "key": "base_url", "value": "https://community360-cloud-4je9.onrender.com" },
-    { "key": "admin_email", "value": "LIZANDRO@gmail.com" },
+    { "key": "admin_email", "value": "lizandro.reyes@utmetropolitana.edu.mx" },
     { "key": "admin_password", "value": "" },
     { "key": "token", "value": "" },
     { "key": "created_interaction_id", "value": "" }
