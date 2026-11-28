@@ -4,7 +4,7 @@ Sistema web híbrido de análisis de datos comunitarios sobre **Turso Cloud** (m
 
 - **Despliegue en vivo (Render):** https://community360-cloud-4je9.onrender.com/login
 - **Documentación OpenAPI / Swagger:** https://community360-cloud-4je9.onrender.com/docs
-- **Documento Técnico Final (PDF):** [PROY_U3_Documento_Tecnico_Final_Bastarrachea_Bryan.pdf](PROY_U3_Documento_Tecnico_Final_Bastarrachea_Bryan.pdf)
+- **Documento Final APA 7 (PDF):** [PROY_U3_Final_Bastarrachea_Bryan.pdf](PROY_U3_Final_Bastarrachea_Bryan.pdf)
 
 ---
 
